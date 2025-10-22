@@ -1,0 +1,445 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    background-color: rgb(23, 22, 22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: background-color 0.5s ease, box-shadow 0.3s ease;
+}
+
+body.light-mode {
+    background: linear-gradient(45deg, #f0f4f8, #d3e0ea);
+    color: #333;
+}
+
+body.dark-mode {
+    background: linear-gradient(45deg, #1e2023, #343a40);
+    color: #d3e0ea;
+}
+
+.container {
+    width: 70%;
+    max-width: 1000px;
+    height: 90%;
+    max-height: 100vh;
+    background: linear-gradient(to top, rgba(4, 160, 127, 0.11), rgba(240, 188, 240, 0.692));
+    text-align: center;
+    box-shadow: 2px 2px 10px rgb(4, 160, 177), -2px -2px 10px rgba(240, 188, 240);
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    overflow-y: auto;
+    transition: background-color 0.5s ease, color 0.3s ease;
+}
+
+h1 {
+    font-size: 40px;
+    text-shadow: 2px 2px 10px rgb(4, 160, 177);
+    margin-bottom: 20px;
+}
+
+.input, .output, .image, .btns {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.input {
+    width: 90%;
+    margin-left: 5%;
+    background: linear-gradient(to right, rgb(3, 19, 22), rgb(160, 161, 235));
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    color: aliceblue;
+    font-size: 22px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+}
+.input label{
+    font-size: 20px;
+    padding: 8px;
+    font-weight: 600;
+}
+#input {
+    width: 70%;
+    height: 40px;
+    background-color: rgba(10, 46, 49, 0.68);
+    border: none;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px rgb(4, 160, 177), -2px -2px 10px rgba(240, 188, 240);
+    font-size: 20px;
+    color: aliceblue;
+    padding: 15px;
+    box-sizing: border-box;
+    text-align: center;
+    transition: all 0.3s ease;
+    margin-bottom: 10px;
+}
+
+#btn {
+    width: 180px;
+    height: 30px;
+    background-color: rgba(10, 46, 49, 0.68);
+    border: none;
+    border-radius: 20px;
+    font-size: 18px;
+    color: aliceblue;
+    box-shadow: 2px 2px 10px rgb(4, 160, 177);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+#btn:hover {
+    background: transparent;
+}
+
+.output {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.image {
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(to right, rgb(3, 19, 22), rgb(160, 161, 256));
+    position: relative;
+    border-radius: 20px;
+}
+
+.btns {
+    width: 20%;
+    height: 100%;
+    flex-direction: column;
+    gap: 30px;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(to right,rgb(3,19,22),rgb(160,161,256));
+    border: none;
+    border-radius: 20px;
+    align-items: center;
+}
+.btns img{
+ width: 18px;
+}
+
+#download, #reset, #share {
+    width: 120px;
+    height: 30px;
+    margin: 10px;
+    background-color: rgba(10, 46, 49, 0.68);
+    border: none;
+    border-radius: 20px;
+    font-size: 18px;
+    color: aliceblue;
+    box-shadow: 2px 2px 10px rgb(4, 160, 177);
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    cursor: pointer;
+}
+
+#download:hover, #reset:hover, #share:hover {
+    background: transparent;
+}
+
+#image {
+    width: 65%;
+    height: 90%;
+    background-size: cover;
+    border: none;
+    border-radius: 20px;
+    display: none;
+}
+
+#loading {
+    position: absolute;
+    width: 10%;
+    filter: drop-shadow(2px, 2px, 20px black);
+    display: none;
+}
+
+.history-section {
+    width: 90%;
+    margin-left: 5%;
+    margin-top: 30px;
+    text-align: center;
+    background: rgba(4, 160, 177, 0.15);
+    padding: 20px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 2px 2px 10px rgb(4, 160, 177), -2px -2px 10px rgba(240, 188, 240);
+}
+
+.history-section h3{
+    margin-bottom: 10px;
+}
+
+#history-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.history-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.history-image:hover {
+    opacity: 0.7;
+}
+
+.delete-button {
+    width: 120px;
+    padding: 8px 15px;
+    cursor: pointer;
+    background-color: rgba(10, 46, 49, 0.68);
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    color: aliceblue;
+    box-shadow: 2px 2px 10px rgb(4, 160, 177);
+    display: flex;
+    transition: all 0.3s ease;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.delete-button:hover {
+    background: transparent;
+}
+
+.delete-button .delete-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.resize-section {
+    width: 90%;
+    margin-top: 20px;
+    margin-left: 5%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    justify-content: center;
+
+}
+
+.resize-section label {
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.resize-section input {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: inset 0px 3px 5px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.resize-section button {
+    padding: 8px 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    color: white;
+   font-weight: 600;
+}
+
+.style-section {
+    width:70%;
+    margin-left: 12%;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    justify-content: center;
+}
+
+.style-section label {
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.style-section select {
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: inset 0px 3px 5px rgba(0, 0, 0, 0.3);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.style-section button {
+    padding: 8px 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.resize-section label{
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+.resize-section input{
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: inset 0px 3px 5px rgba(0,0,0,0.3);
+    transition: background-color 0.3s ease ,color 0.3s ease;
+}
+.resize-section .input::placeholder{
+    color: #CCCCCC;
+}
+.resize-section button{
+    padding: 8px 15px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+body.light-mode.resize-section{
+    background: linear-gradient(135deg,#f0f4f8,#d3e0ea);
+}
+body.light-mode.resize-section label{
+    color: #333;
+}
+body.light-mode.resize-section input{
+    background-color: #e6ecf1;
+    color: #333;
+}
+body.light-mode .resize-section button {
+    background: linear-gradient(135deg, #43C6AC, #191654); 
+    color: #FFF;
+}
+body.light-mode .resize-section button:hover {
+    background: linear-gradient(135deg, #34A3A5, #141437);
+    transform: scale(1.05); 
+}
+body.dark-mode .resize-section {
+    background: linear-gradient(135deg, #1e2023, #343a40);
+}
+
+body.dark-mode .resize-section label {
+    color: #d3e0ea;
+}
+
+body.dark-mode .resize-section input {
+    background-color: #2a2e33; 
+    color: #d3e0ea; 
+}
+
+body.dark-mode .resize-section button {
+    background: linear-gradient(135deg, #43C6AC, #191654); 
+}
+
+body.dark-mode .resize-section button:hover {
+    background: linear-gradient(135deg, #34A3A5, #141437);
+    transform: scale(1.05);
+}
+body.dark-mode .style-section {
+    background: linear-gradient(135deg, #1e2023, #343a40);
+}
+
+body.dark-mode .style-section label {
+    color: #d3e0ea;
+}
+
+body.dark-mode .style-section select {
+    background-color: #2a2e33;
+    color: #d3e0ea;
+}
+
+body.dark-mode .style-section button {
+    background: linear-gradient(135deg, #43C6AC, #191654);
+    color: #FFF;
+}
+
+body.dark-mode .style-section button:hover {
+    background: linear-gradient(135deg, #34A3A5, #141437);
+    transform: scale(1.05);
+}
+body.light-mode .style-section button {
+    background: linear-gradient(135deg, #43C6AC, #191654);
+    color: #FFF;
+}
+#dark-mode-toggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(45deg, #3a506b, #5c5470); 
+    color: #d3e0ea; 
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s, color 0.3s, box-shadow 0.3s;
+    z-index:1000;
+}
+
+#dark-mode-toggle:hover {
+    background: linear-gradient(45deg, #4c7182, #75667c); 
+    box-shadow: 0 0 10px rgba(211, 224, 234, 0.5); 
+}
